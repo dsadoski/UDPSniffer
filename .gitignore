@@ -27,3 +27,4 @@ obj/project.nuget.cache
 obj/TCPUDPSniffer.csproj.nuget.dgspec.json
 obj/TCPUDPSniffer.csproj.nuget.g.props
 obj/TCPUDPSniffer.csproj.nuget.g.targets
+/.vs
