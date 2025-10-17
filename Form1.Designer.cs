@@ -37,8 +37,9 @@
             listBox1.ItemHeight = 15;
             listBox1.Location = new Point(10, 50);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(778, 379);
+            listBox1.Size = new Size(778, 349);
             listBox1.TabIndex = 0;
+            listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
             // Form1
             // 

@@ -1,9 +1,5 @@
-using System;
-using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace TCPUDPSniffer
 {
@@ -12,11 +8,13 @@ namespace TCPUDPSniffer
         private UdpClient udpClient;
         private int listenPort = 10110; // change this to your desired UDP port
         private bool listening = false;
+        List<MessageString> messageStrings = new List<MessageString>();
+
         public Form1()
         {
             InitializeComponent();
             StartListening();
-            
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -39,12 +37,37 @@ namespace TCPUDPSniffer
                     try
                     {
                         UdpReceiveResult result = await udpClient.ReceiveAsync();
-                        string message = Encoding.ASCII.GetString(result.Buffer);
+                        var message = Encoding.ASCII.GetString(result.Buffer);
+                        var elements = new List<string>(message.Split(","));
+                        var messageType = elements[0];
+
+                        var index = messageStrings.FindIndex(m => m.messageType == messageType);
+                        if (index != -1)
+                        {
+                            messageStrings[index].raw = message;
+                            messageStrings[index].elements = elements;
+                        }
+                        else
+                        {
+                            MessageString messageString = new MessageString()
+                            {
+                                raw = message,
+                                elements = elements,
+                                messageType = elements[0]
+                            };
+                            messageStrings.Add(messageString);
+                            messageStrings = messageStrings.OrderByDescending(m => m.raw).ToList();
+                        }
 
                         // Update UI thread safely
                         Invoke(new Action(() =>
                         {
-                            listBox1.Items.Add($"{DateTime.Now:T} | {message.Trim()}");
+                            //listBox1.Items.Add($"{message.Trim()}");
+                            listBox1.Items.Clear();
+                            foreach (var m in messageStrings)
+                            { 
+                                listBox1.Items.Add(m.raw);
+                            }
                             listBox1.TopIndex = listBox1.Items.Count - 1; // auto scroll
                         }));
                     }
@@ -68,6 +91,11 @@ namespace TCPUDPSniffer
             listening = false;
             udpClient?.Close();
             base.OnFormClosing(e);
+        }
+
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
