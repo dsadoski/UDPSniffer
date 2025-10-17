@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             listBox1 = new ListBox();
+            textBox1 = new TextBox();
             SuspendLayout();
             // 
             // listBox1
@@ -37,24 +38,35 @@
             listBox1.ItemHeight = 15;
             listBox1.Location = new Point(10, 50);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(778, 349);
+            listBox1.Size = new Size(386, 514);
             listBox1.TabIndex = 0;
             listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(414, 50);
+            textBox1.Multiline = true;
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(355, 511);
+            textBox1.TabIndex = 1;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 596);
+            Controls.Add(textBox1);
             Controls.Add(listBox1);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private ListBox listBox1;
+        private TextBox textBox1;
     }
 }

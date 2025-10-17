@@ -41,35 +41,47 @@ namespace TCPUDPSniffer
                         var elements = new List<string>(message.Split(","));
                         var messageType = elements[0];
 
-                        var index = messageStrings.FindIndex(m => m.messageType == messageType);
-                        if (index != -1)
+                        if (message.ToLower().Contains("pgn"))
                         {
-                            messageStrings[index].raw = message;
-                            messageStrings[index].elements = elements;
+                            Invoke(new Action(() =>
+                            {
+                                textBox1.Text += message + "\r\n";
+                            }));
                         }
                         else
                         {
-                            MessageString messageString = new MessageString()
-                            {
-                                raw = message,
-                                elements = elements,
-                                messageType = elements[0]
-                            };
-                            messageStrings.Add(messageString);
-                            messageStrings = messageStrings.OrderByDescending(m => m.raw).ToList();
-                        }
 
-                        // Update UI thread safely
-                        Invoke(new Action(() =>
-                        {
-                            //listBox1.Items.Add($"{message.Trim()}");
-                            listBox1.Items.Clear();
-                            foreach (var m in messageStrings)
-                            { 
-                                listBox1.Items.Add(m.raw);
+                            var index = messageStrings.FindIndex(m => m.messageType == messageType);
+                            if (index != -1)
+                            {
+                                messageStrings[index].raw = message;
+                                messageStrings[index].elements = elements;
                             }
-                            listBox1.TopIndex = listBox1.Items.Count - 1; // auto scroll
-                        }));
+                            else
+                            {
+                                MessageString messageString = new MessageString()
+                                {
+                                    raw = message,
+                                    elements = elements,
+                                    messageType = elements[0]
+                                };
+                                messageStrings.Add(messageString);
+                                messageStrings = messageStrings.OrderBy(m => m.raw).ToList();
+
+                            }
+
+                            // Update UI thread safely
+                            Invoke(new Action(() =>
+                            {
+                                //listBox1.Items.Add($"{message.Trim()}");
+                                listBox1.Items.Clear();
+                                foreach (var m in messageStrings)
+                                {
+                                    listBox1.Items.Add(m.raw);
+                                }
+                                listBox1.TopIndex = listBox1.Items.Count - 1; // auto scroll
+                            }));
+                        }
                     }
                     catch (ObjectDisposedException)
                     {
